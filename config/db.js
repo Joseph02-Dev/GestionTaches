@@ -3,10 +3,7 @@ const mongoose = require('mongoose')
 const connecteurDB = async() => {
     try{
         const uri = process.env.MONGODB_URI
-        await mongoose.connect(uri,{
-            useNewUrlParser: true,
-            useUnifiedTopology: true,
-        })
+        await mongoose.connect(uri)
         console.log('✅👍 Connexion à MongoDB Atlas réussie')
     }
     catch(err){
