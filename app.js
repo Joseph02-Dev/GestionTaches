@@ -5,7 +5,6 @@ const authRoutes = require('./routes/auth.route')
 const testRoutes = require('./routes/test.route')
 const categorieRoutes = require('./routes/categorie.route')
 const tachesRoutes = require('./routes/tache.route')
-const Port = process.env.PORT
 
 dotenv.config()
 
@@ -25,8 +24,7 @@ app.use('/api/tache', tachesRoutes)
 
 
 //Runing the server.....
-const port = Port || 3000;
-app.listen(port,() => {
-    console.log(`✅👍 Server run on :${port}`)
+app.listen(process.env.PORT,() => {
+    console.log(`✅👍 Server run on :${process.env.PORT}`)
 
 })
